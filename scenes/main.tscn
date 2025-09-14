@@ -1,0 +1,208 @@
+[gd_scene load_steps=14 format=4 uid="uid://vjht0rdgbgly"]
+
+[ext_resource type="Script" uid="uid://s32nu3hjve0v" path="res://scripts/player.gd" id="1_sugp2"]
+[ext_resource type="Script" uid="uid://w8pou0sn172u" path="res://scenes/gameover.gd" id="1_tefeu"]
+[ext_resource type="Texture2D" uid="uid://bijlxmvqbkgcc" path="res://assets/Tiles.png" id="3_tbgi4"]
+[ext_resource type="PackedScene" uid="uid://5nuxxwe5rvub" path="res://scenes/coin_ui.tscn" id="4_jyhfs"]
+[ext_resource type="Texture2D" uid="uid://ejt5ggve6mrn" path="res://assets/frog.png" id="4_tipki"]
+[ext_resource type="PackedScene" uid="uid://dbwo3waywl3ys" path="res://scenes/coin.tscn" id="5_tbgi4"]
+[ext_resource type="Texture2D" uid="uid://x25cbd5u0w0i" path="res://assets/Background Back.png" id="7_o6xl0"]
+[ext_resource type="Texture2D" uid="uid://d2pskxbfyyxbe" path="res://assets/Background Front.png" id="8_tipki"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1bvp3"]
+size = Vector2(40, 46.5)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_1bvp3"]
+texture = ExtResource("3_tbgi4")
+texture_region_size = Vector2i(256, 256)
+0:0/0 = 0
+1:0/0 = 0
+2:0/0 = 0
+3:0/0 = 0
+5:0/0 = 0
+6:0/0 = 0
+0:1/0 = 0
+0:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+1:1/0 = 0
+1:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+2:1/0 = 0
+2:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+3:1/0 = 0
+3:1/0/physics_layer_0/polygon_0/points = PackedVector2Array(-128, -128, 128, -128, 128, 128, -128, 128)
+4:1/0 = 0
+5:1/0 = 0
+6:1/0 = 0
+7:1/0 = 0
+0:2/0 = 0
+1:2/0 = 0
+2:2/0 = 0
+3:2/0 = 0
+4:2/0 = 0
+5:2/0 = 0
+6:2/0 = 0
+7:2/0 = 0
+9:2/0 = 0
+10:2/0 = 0
+0:3/0 = 0
+1:3/0 = 0
+2:3/0 = 0
+3:3/0 = 0
+4:3/0 = 0
+5:3/0 = 0
+6:3/0 = 0
+7:3/0 = 0
+8:3/0 = 0
+9:3/0 = 0
+10:3/0 = 0
+11:3/0 = 0
+0:4/0 = 0
+1:4/0 = 0
+2:4/0 = 0
+3:4/0 = 0
+4:4/0 = 0
+5:4/0 = 0
+6:4/0 = 0
+7:4/0 = 0
+8:4/0 = 0
+9:4/0 = 0
+10:4/0 = 0
+11:4/0 = 0
+12:4/0 = 0
+13:4/0 = 0
+14:4/0 = 0
+15:4/0 = 0
+0:5/0 = 0
+1:5/0 = 0
+2:5/0 = 0
+3:5/0 = 0
+4:5/0 = 0
+5:5/0 = 0
+6:5/0 = 0
+7:5/0 = 0
+8:5/0 = 0
+9:5/0 = 0
+10:5/0 = 0
+11:5/0 = 0
+12:5/0 = 0
+13:5/0 = 0
+14:5/0 = 0
+15:5/0 = 0
+0:6/0 = 0
+1:6/0 = 0
+2:6/0 = 0
+3:6/0 = 0
+4:6/0 = 0
+5:6/0 = 0
+6:6/0 = 0
+7:6/0 = 0
+8:6/0 = 0
+9:6/0 = 0
+10:6/0 = 0
+11:6/0 = 0
+12:6/0 = 0
+13:6/0 = 0
+14:6/0 = 0
+15:6/0 = 0
+0:7/0 = 0
+1:7/0 = 0
+2:7/0 = 0
+3:7/0 = 0
+4:7/0 = 0
+5:7/0 = 0
+6:7/0 = 0
+7:7/0 = 0
+8:7/0 = 0
+9:7/0 = 0
+10:7/0 = 0
+11:7/0 = 0
+12:7/0 = 0
+13:7/0 = 0
+14:7/0 = 0
+15:7/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_7mycd"]
+tile_size = Vector2i(256, 256)
+physics_layer_0/collision_layer = 1
+sources/2 = SubResource("TileSetAtlasSource_1bvp3")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tbgi4"]
+size = Vector2(224, 173.5)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_tipki"]
+
+[node name="Main" type="Node"]
+script = ExtResource("1_tefeu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+offset = Vector2(10, 10)
+transform = Transform2D(1, 0, 0, 1, 10, 10)
+
+[node name="CoinUI" parent="CanvasLayer" instance=ExtResource("4_jyhfs")]
+
+[node name="Player" type="CharacterBody2D" parent="."]
+position = Vector2(1074, 343)
+script = ExtResource("1_sugp2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player"]
+position = Vector2(0, 40.25)
+shape = SubResource("RectangleShape2D_1bvp3")
+
+[node name="Sprite2D" type="Sprite2D" parent="Player"]
+position = Vector2(0, 45)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("4_tipki")
+
+[node name="Camera2D" type="Camera2D" parent="Player"]
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="TileMapLayer" type="TileMapLayer" parent="."]
+position = Vector2(1176, 344)
+scale = Vector2(0.5, 0.5)
+tile_map_data = PackedByteArray("AAD//wEAAgACAAEAAAAAAAEAAgADAAEAAAABAAEAAgADAAEAAAACAAEAAgACAAEAAAADAAEAAgACAAEAAAAEAAEAAgADAAEAAAAFAAEAAgAAAAEAAAAGAAEAAgAAAAEAAAAFAAAAAgACAAEAAAAGAAAAAgAAAAEAAAAGAP//AgACAAEAAAAHAP//AgADAAEAAAAHAAAAAgAAAAEAAAAMAAAAAgAAAAEAAAANAAAAAgAAAAEAAAAMAP//AgACAAEAAAANAP//AgADAAEAAAAHAP7/AgACAAAAAAALAAYAAgAAAAEAAAAMAAYAAgAAAAEAAAAJAAUAAgACAAEAAAAKAAUAAgADAAEAAAAJAAYAAgAAAAEAAAAKAAYAAgAAAAEAAAAHAAYAAgACAAEAAAAIAAYAAgADAAEAAAAGAAYAAgADAAEAAAAEAAYAAgAAAAEAAAAFAAYAAgAAAAEAAAAEAAUAAgACAAEAAAAFAAUAAgADAAEAAAACAAUAAgACAAEAAAADAAUAAgADAAEAAAACAAYAAgAAAAEAAAADAAYAAgAAAAEAAAAAAAUAAgACAAEAAAABAAUAAgADAAEAAAD+/wUAAgAAAAEAAAD//wUAAgAAAAEAAAD+/wQAAgACAAEAAAD//wQAAgADAAEAAAD8/wQAAgAAAAEAAAD9/wQAAgACAAEAAAD8/wMAAgACAAEAAAD6/wMAAgAAAAEAAAD7/wMAAgABAAEAAAD6/wIAAgACAAEAAAD7/wIAAgADAAEAAAD9/wUAAgAAAAEAAAD7/wQAAgAAAAEAAAD//wYAAgAAAAEAAAAAAAYAAgAAAAEAAAABAAYAAgAAAAEAAAANAAYAAgAAAAEAAAANAAUAAgAAAAEAAAANAAQAAgAAAAEAAAANAAMAAgAAAAEAAAANAAIAAgAAAAEAAAANAAEAAgAAAAEAAAD5/wMAAgAAAAEAAAD5/wIAAgAAAAEAAAD5/wEAAgAAAAEAAAD5/wAAAgAAAAEAAAD5////AgAAAAEAAAD5//7/AgAAAAEAAAD5//3/AgAAAAEAAAD5//z/AgAAAAEAAAD5//v/AgAAAAEAAAD5//r/AgAAAAEAAAD5/wQAAgAAAAEAAAD5/wUAAgAAAAEAAAD5/wYAAgAAAAEAAAD7/wEAAgACAAAAAAABAAAAAgACAAAAAAAMAPz/AgAAAAEAAAANAPz/AgAAAAEAAAAMAPv/AgAAAAEAAAANAPv/AgAAAAEAAAAOAP//AgACAAEAAAAPAP//AgADAAEAAAAQAAAAAgACAAEAAAARAAAAAgADAAEAAAAOAAAAAgAAAAEAAAAPAAAAAgAAAAEAAAAMAPr/AgAAAAEAAAANAPr/AgAAAAEAAAD5//n/AgAAAAEAAAD6//n/AgAAAAEAAAD7//n/AgAAAAEAAAD8//n/AgAAAAEAAAD9//n/AgAAAAEAAAD+//n/AgAAAAEAAAD///n/AgAAAAEAAAAAAPn/AgAAAAEAAAABAPn/AgAAAAEAAAACAPn/AgAAAAEAAAADAPn/AgAAAAEAAAAEAPn/AgAAAAEAAAAFAPn/AgAAAAEAAAAGAPn/AgAAAAEAAAAHAPn/AgAAAAEAAAAIAPn/AgAAAAEAAAAJAPn/AgAAAAEAAAAKAPn/AgAAAAEAAAALAPn/AgAAAAEAAAAMAPn/AgAAAAEAAAANAPn/AgAAAAEAAAALAPr/AgAAAAEAAAD6//r/AgAAAAEAAAALAAUAAgACAAEAAAAMAAUAAgACAAEAAAAOAAEAAgAAAAEAAAAOAAIAAgAAAAEAAAAPAAEAAgAAAAEAAAAOAP7/AgAAAAAAAAARAP//AgABAAAAAAASAAAAAgACAAEAAAAUAAAAAgAAAAEAAAAUAP//AgAAAAEAAAAUAP7/AgAAAAEAAAAUAP3/AgAAAAEAAAAUAPz/AgAAAAEAAAAUAPv/AgAAAAEAAAAUAPr/AgAAAAEAAAATAPr/AgAAAAEAAAASAPr/AgAAAAEAAAARAPr/AgAAAAEAAAAQAPr/AgAAAAEAAAAPAPr/AgAAAAEAAAAOAPr/AgAAAAEAAAAOAPn/AgAAAAEAAAAPAPn/AgAAAAEAAAAQAPn/AgAAAAEAAAARAPn/AgAAAAEAAAASAPn/AgAAAAEAAAATAPn/AgAAAAEAAAAUAPn/AgAAAAEAAAAUAAEAAgAAAAEAAAAUAAIAAgAAAAEAAAAUAAMAAgAAAAEAAAATAAMAAgABAAEAAAATAAQAAgAAAAEAAAASAAQAAgABAAEAAAAUAAQAAgAAAAEAAAAOAAYAAgACAAEAAAAPAAYAAgADAAEAAAAQAAYAAgACAAEAAAARAAYAAgACAAEAAAASAAYAAgADAAEAAAATAAYAAgADAAEAAAAUAAYAAgACAAEAAAAPAAUAAgACAAAAAAANAP7/AgACAAAAAAASAP//AgACAAAAAAAXAAcAAgACAAEAAAAYAAcAAgADAAEAAAAYAAYAAgACAAAAAAAXAAgAAgAAAAEAAAAYAAgAAgAAAAEAAAAbAAYAAgADAAEAAAAbAAcAAgAAAAEAAAAcAAcAAgAAAAEAAAAcAAYAAgADAAEAAAAcAAUAAgAAAAAAAAAfAAcAAgAAAAEAAAAhAAUAAgACAAEAAAAiAAUAAgADAAEAAAAjAAUAAgADAAEAAAAkAAUAAgACAAEAAAAiAAYAAgABAAEAAAAjAAYAAgABAAEAAAAhAAYAAgAAAAEAAAAiAAcAAgAAAAEAAAAjAAcAAgAAAAEAAAAkAAYAAgAAAAEAAAAkAAQAAgABAAAAAAD6/wQAAgAAAAEAAAD6/wUAAgAAAAEAAAD7/wUAAgAAAAEAAAD8/wUAAgAAAAEAAAD+/wYAAgAAAAEAAAD9/wYAAgAAAAEAAAD8/wYAAgAAAAEAAAD7/wYAAgAAAAEAAAD6/wYAAgAAAAEAAAA=")
+tile_set = SubResource("TileSet_7mycd")
+
+[node name="Coin" parent="." instance=ExtResource("5_tbgi4")]
+position = Vector2(2450, -93)
+
+[node name="Coin2" parent="." instance=ExtResource("5_tbgi4")]
+position = Vector2(5209, 1187)
+
+[node name="Coin3" parent="." instance=ExtResource("5_tbgi4")]
+position = Vector2(3271, 826)
+
+[node name="Coin4" parent="." instance=ExtResource("5_tbgi4")]
+position = Vector2(3271, 826)
+
+[node name="Area2D" type="Area2D" parent="."]
+position = Vector2(5641, 945)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+position = Vector2(38, -46)
+shape = SubResource("RectangleShape2D_tbgi4")
+
+[node name="OOB" type="Area2D" parent="."]
+position = Vector2(5641, 945)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="OOB"]
+position = Vector2(-5312, 1454)
+shape = SubResource("WorldBoundaryShape2D_tipki")
+
+[node name="ParallaxBackground" type="ParallaxBackground" parent="."]
+
+[node name="ParallaxLayer" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0, 0)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer"]
+position = Vector2(932, 448)
+texture = ExtResource("7_o6xl0")
+
+[node name="ParallaxLayer2" type="ParallaxLayer" parent="ParallaxBackground"]
+motion_scale = Vector2(0.05, 0.05)
+
+[node name="Sprite2D" type="Sprite2D" parent="ParallaxBackground/ParallaxLayer2"]
+position = Vector2(942, 471)
+texture = ExtResource("8_tipki")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="body_entered" from="OOB" to="." method="_on_area_2d_body_entered"]
